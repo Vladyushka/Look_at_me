@@ -3,107 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050000">
-  <title>СМОТРИ СЮДА</title>
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Минималистичная страница с объёмной анимированной надписью.">
+  <title>ИДИ НА*УЙ</title>
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+      --background: #050505;
+      --red: #ed1738;
+      --deep-red: #710719;
+    }
+
     * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; }
+
+    html, body {
+      width: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
     body {
       min-height: 100svh;
-      overflow: hidden;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(ellipse at 50% 48%, rgba(120, 0, 0, .23), transparent 38%),
-        radial-gradient(ellipse at center, #160000 0%, #080000 48%, #020202 100%);
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      overflow: hidden;
+      padding: 20px;
+      background: var(--background);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
       isolation: isolate;
     }
-    body::before, body::after {
-      content: ""; position: absolute; inset: -30%; pointer-events: none;
+
+    h1 {
+      position: relative;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(2rem, 10.5vw, 8rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.065em;
+      text-align: center;
+      white-space: nowrap;
+      transform: perspective(650px) rotateX(7deg);
+      text-shadow:
+        1px 1px 0 #d81a37,
+        2px 2px 0 #c81733,
+        3px 3px 0 #b91430,
+        4px 4px 0 #a5112b,
+        5px 5px 0 #920d25,
+        6px 6px 0 #79091d,
+        7px 7px 0 #590615,
+        8px 8px 0 #36030d,
+        0 0 16px rgb(237 23 56 / 24%),
+        0 0 35px rgb(237 23 56 / 16%);
     }
-    body::before {
-      background: repeating-linear-gradient(115deg, transparent 0 70px, rgba(255,0,0,.025) 71px 72px, transparent 73px 145px);
-      animation: drift 24s linear infinite;
-    }
-    body::after {
+
+    h1::before {
+      content: attr(data-text);
+      position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,.72) 100%);
-      z-index: 2;
+      z-index: -1;
+      color: var(--red);
+      opacity: .9;
+      filter: blur(25px);
+      transform: translate(10px, 16px) scale(1.035);
+      text-shadow: 0 0 35px var(--red), 0 0 70px var(--red);
+      pointer-events: none;
     }
-    .noise {
-      position: absolute; inset: 0; opacity: .10; pointer-events: none; z-index: 1;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-    }
-    .stage {
-      position: relative; z-index: 3; width: 100%; padding: 28px 4vw;
-      display: grid; place-items: center; text-align: center;
-    }
-    .headline {
-      margin: 0; display: flex; justify-content: center; align-items: center;
-      flex-wrap: wrap; gap: .02em; max-width: 100%;
-      color: #ff1717; font-size: clamp(3rem, 11vw, 9rem);
-      line-height: .98; letter-spacing: -.045em; font-weight: 900;
-      text-transform: uppercase;
-      filter: drop-shadow(0 0 9px rgba(255,0,0,.85)) drop-shadow(0 0 30px rgba(255,0,0,.42));
-      user-select: none;
-    }
+
     .letter {
-      display: inline-block; opacity: 0; transform: translate3d(-110vw, 0, 0) rotate(-8deg);
-      animation: fly-in 1.05s cubic-bezier(.16,1.18,.34,1) forwards, settle .7s ease-out forwards;
-      animation-delay: var(--delay), calc(var(--delay) + 1.05s);
-      will-change: transform, opacity;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.28em) scale(.96);
+      filter: blur(8px);
+      animation: reveal 680ms cubic-bezier(.2,.8,.2,1) forwards;
+      animation-delay: var(--delay, 0ms);
     }
-    .space { width: .22em; }
-    .asterisk { color: #fff; text-shadow: 0 0 12px #ff2424, 0 0 35px #f00; }
-    .glow {
-      position: absolute; width: min(72vw, 760px); aspect-ratio: 1; border-radius: 50%;
-      background: rgba(210, 0, 0, .14); filter: blur(85px); z-index: -1;
-      animation: breathe 3.8s ease-in-out infinite;
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
     }
-    .hint {
-      margin-top: 30px; color: rgba(255,255,255,.32); font: 600 10px/1.4 Arial, sans-serif;
-      letter-spacing: .38em; text-transform: uppercase; animation: appear 1s ease 2.8s both;
+
+    @media (max-width: 380px) {
+      h1 { font-size: 10vw; }
     }
-    .scanline {
-      position: absolute; left: 0; right: 0; top: -20%; height: 1px; z-index: 4;
-      background: linear-gradient(90deg, transparent, rgba(255,30,30,.35), transparent);
-      box-shadow: 0 0 18px rgba(255,0,0,.3); animation: scan 8s linear infinite; pointer-events: none;
-    }
-    @keyframes fly-in { to { opacity: 1; transform: translate3d(0,0,0) rotate(0); } }
-    @keyframes settle { 50% { transform: translateY(-9px) scale(1.025); } 100% { transform: translateY(0) scale(1); } }
-    @keyframes breathe { 0%,100% { opacity: .55; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.12); } }
-    @keyframes drift { to { transform: translate3d(8%, 5%, 0); } }
-    @keyframes scan { to { top: 120%; } }
-    @keyframes appear { from { opacity: 0; letter-spacing: .8em; } to { opacity: 1; letter-spacing: .38em; } }
-    @media (max-width: 560px) {
-      .headline { max-width: 9ch; font-size: clamp(3.2rem, 16vw, 6rem); line-height: 1.08; }
-      .hint { margin-top: 22px; font-size: 8px; }
-    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
-      .letter { opacity: 1; transform: none; }
+      .letter {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        animation: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scanline" aria-hidden="true"></div>
-  <main class="stage">
-    <div class="glow" aria-hidden="true"></div>
-    <h1 class="headline" aria-label="Иди на*уй"></h1>
-    <div class="hint" aria-hidden="true">LOOK AT ME</div>
+  <main>
+    <h1 id="message" data-text="ИДИ НА*УЙ" aria-label="ИДИ НА*УЙ"></h1>
   </main>
+
   <script>
-    const phrase = 'ИДИ НА*УЙ';
-    const headline = document.querySelector('.headline');
-    [...phrase].forEach((character, index) => {
+    const message = 'ИДИ НА*УЙ';
+    const heading = document.getElementById('message');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    [...message].forEach((character, index) => {
       const span = document.createElement('span');
-      span.className = character === ' ' ? 'space' : 'letter' + (character === '*' ? ' asterisk' : '');
       span.textContent = character === ' ' ? '\u00a0' : character;
-      span.style.setProperty('--delay', `${index * 0.19}s`);
-      headline.appendChild(span);
+      span.className = 'letter';
+      span.setAttribute('aria-hidden', 'true');
+      span.style.setProperty('--delay', prefersReducedMotion ? '0ms' : `${index * 115}ms`);
+      heading.appendChild(span);
     });
   </script>
 </body>
